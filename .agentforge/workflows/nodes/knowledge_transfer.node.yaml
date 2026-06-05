@@ -1,0 +1,35 @@
+id: knowledge_transfer
+type: action
+label: Capture and verify knowledge transfer
+bms:
+  score: 0.78
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L5
+  diamond: D1
+  step: S6_INTEGRATE_MEMORY
+kpi:
+  name: knowledge_transfer_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: knowledge_transfer_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: knowledge_transfer must pass evidence-backed quality gate
+evidence:
+- proofs/knowledge_transfer_*.json
+sop_ref: sops/knowledge_transfer.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: knowledge_transfer_output
+  type: KnowledgeTransferOutput
+position:
+  x: 0.0
+  y: 0.0

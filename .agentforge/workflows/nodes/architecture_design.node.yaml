@@ -1,0 +1,35 @@
+id: architecture_design
+type: action
+label: Decompose system into components with interface specs
+bms:
+  score: 0.8
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L3
+  diamond: D2
+  step: S3_SOLUTION_SYNTHESIZE
+kpi:
+  name: architecture_design_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: architecture_design_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: architecture_design must pass evidence-backed quality gate
+evidence:
+- proofs/architecture_design_*.json
+sop_ref: sops/architecture_design.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: architecture_design_output
+  type: ArchitectureDesignOutput
+position:
+  x: 0.0
+  y: 0.0

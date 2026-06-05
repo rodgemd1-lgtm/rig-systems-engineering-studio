@@ -1,0 +1,35 @@
+id: risk_assessment
+type: action
+label: Identify, score, mitigate project/technical risks
+bms:
+  score: 0.78
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L3
+  diamond: D1
+  step: S2_RESEARCH_GATHER
+kpi:
+  name: risk_assessment_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: risk_assessment_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: risk_assessment must pass evidence-backed quality gate
+evidence:
+- proofs/risk_assessment_*.json
+sop_ref: sops/risk_assessment.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: risk_assessment_output
+  type: RiskAssessmentOutput
+position:
+  x: 0.0
+  y: 0.0

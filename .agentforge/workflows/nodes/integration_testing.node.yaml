@@ -1,0 +1,35 @@
+id: integration_testing
+type: action
+label: Generate integration test plans from interface specs
+bms:
+  score: 0.8
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L4
+  diamond: D3
+  step: S4_QUALITY_GATE
+kpi:
+  name: integration_testing_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: integration_testing_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: integration_testing must pass evidence-backed quality gate
+evidence:
+- proofs/integration_testing_*.json
+sop_ref: sops/integration_testing.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: integration_testing_output
+  type: IntegrationTestingOutput
+position:
+  x: 0.0
+  y: 0.0

@@ -1,0 +1,35 @@
+id: compliance_checking
+type: action
+label: Map regulatory requirements, collect audit evidence
+bms:
+  score: 0.85
+  mode: A3_AGENT_BOUNDED
+lattice_cell:
+  altitude: L4
+  diamond: D1
+  step: S4_QUALITY_GATE
+kpi:
+  name: compliance_checking_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: compliance_checking_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: compliance_checking must pass evidence-backed quality gate
+evidence:
+- proofs/compliance_checking_*.json
+sop_ref: sops/compliance_checking.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: compliance_checking_output
+  type: ComplianceCheckingOutput
+position:
+  x: 0.0
+  y: 0.0

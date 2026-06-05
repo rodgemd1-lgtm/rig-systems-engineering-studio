@@ -1,0 +1,35 @@
+id: performance_benchmarking
+type: action
+label: Define benchmarks, execute tests, detect regressions
+bms:
+  score: 0.8
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L4
+  diamond: D3
+  step: S4_QUALITY_GATE
+kpi:
+  name: performance_benchmarking_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: performance_benchmarking_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: performance_benchmarking must pass evidence-backed quality gate
+evidence:
+- proofs/performance_benchmarking_*.json
+sop_ref: sops/performance_benchmarking.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: performance_benchmarking_output
+  type: PerformanceBenchmarkingOutput
+position:
+  x: 0.0
+  y: 0.0

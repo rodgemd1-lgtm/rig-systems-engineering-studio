@@ -1,0 +1,111 @@
+slug: rig-systems-engineering-studio
+title: RIG Systems Engineering Studio — Deterministic System Delivery
+objective: Deliver reliable, scalable systems through requirements-to-deployment deterministic pipelines with gate-based quality assurance.
+kpis:
+- name: requirements_traceability
+  target: 1.0
+  unit: ratio_requirements_covered
+- name: architecture_review_pass
+  target: 1.0
+  unit: ratio_gates_passed
+- name: integration_test_coverage
+  target: 0.85
+  unit: ratio_paths_tested
+- name: deployment_success_rate
+  target: 0.99
+  unit: ratio_deploys_successful
+- name: incident_mttr_hours
+  target: 2.0
+  unit: hours
+modules:
+- id: mkt_strategy
+  name: Requirements & Architecture
+  description: Elicitation, analysis, decomposition, interface specification
+- id: content_ops
+  name: Build & Integration
+  description: Component breakdown, integration testing, deployment automation
+- id: engagement_ops
+  name: Operations & Reliability
+  description: Monitoring, incident response, capacity planning, security review
+- id: analytics
+  name: Quality & Continuous Improvement
+  description: Performance benchmarking, tech debt management, design reviews
+owner: rig-systems-engineering-studio
+schema_version: 0.1.0
+edges:
+- id: e1
+  source: requirements_analysis
+  target: architecture_design
+  label: requirements baselined
+  condition: null
+- id: e2
+  source: architecture_design
+  target: component_breakdown
+  label: architecture approved
+  condition: null
+- id: e3
+  source: component_breakdown
+  target: interface_specification
+  label: components defined
+  condition: null
+- id: e4
+  source: interface_specification
+  target: integration_testing
+  label: interfaces frozen
+  condition: null
+- id: e5
+  source: integration_testing
+  target: deployment_automation
+  label: tests passing
+  condition: null
+- id: e6
+  source: deployment_automation
+  target: monitoring_observability
+  label: deployed
+  condition: null
+- id: e7
+  source: monitoring_observability
+  target: incident_response
+  label: observability live
+  condition: null
+- id: e8
+  source: incident_response
+  target: capacity_planning
+  label: incidents handled
+  condition: null
+- id: e9
+  source: capacity_planning
+  target: security_review
+  label: capacity modeled
+  condition: null
+- id: e10
+  source: security_review
+  target: compliance_checking
+  label: threats modeled
+  condition: null
+- id: e11
+  source: compliance_checking
+  target: requirements_analysis
+  label: quarterly reloop
+  condition: kpi_breach==true
+node_order:
+- requirements_analysis
+- architecture_design
+- component_breakdown
+- interface_specification
+- integration_testing
+- deployment_automation
+- monitoring_observability
+- incident_response
+- capacity_planning
+- security_review
+- compliance_checking
+- documentation_generation
+- design_review
+- risk_assessment
+- tech_debt_management
+- performance_benchmarking
+- dependency_management
+- change_management
+- knowledge_transfer
+- quality_gate

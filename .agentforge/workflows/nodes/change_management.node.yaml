@@ -1,0 +1,35 @@
+id: change_management
+type: action
+label: Intake, assess impact, route approval, track impl
+bms:
+  score: 0.8
+  mode: A1_PYTHON_ONLY
+lattice_cell:
+  altitude: L4
+  diamond: D1
+  step: S5_PROOF_SEAL
+kpi:
+  name: change_management_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: change_management_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: change_management must pass evidence-backed quality gate
+evidence:
+- proofs/change_management_*.json
+sop_ref: sops/change_management.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: change_management_output
+  type: ChangeManagementOutput
+position:
+  x: 0.0
+  y: 0.0

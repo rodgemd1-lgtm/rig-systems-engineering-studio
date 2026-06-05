@@ -1,0 +1,35 @@
+id: tech_debt_management
+type: action
+label: Identify, prioritize, remediate technical debt
+bms:
+  score: 0.8
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L5
+  diamond: D2
+  step: S6_INTEGRATE_MEMORY
+kpi:
+  name: tech_debt_management_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: tech_debt_management_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: tech_debt_management must pass evidence-backed quality gate
+evidence:
+- proofs/tech_debt_management_*.json
+sop_ref: sops/tech_debt_management.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: tech_debt_management_output
+  type: TechDebtManagementOutput
+position:
+  x: 0.0
+  y: 0.0

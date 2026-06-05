@@ -1,0 +1,35 @@
+id: quality_gate
+type: action
+label: Multi-criteria quality check with exemption mgmt
+bms:
+  score: 0.85
+  mode: A1_PYTHON_ONLY
+lattice_cell:
+  altitude: L4
+  diamond: D1
+  step: S4_QUALITY_GATE
+kpi:
+  name: quality_gate_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: quality_gate_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: quality_gate must pass evidence-backed quality gate
+evidence:
+- proofs/quality_gate_*.json
+sop_ref: sops/quality_gate.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: quality_gate_output
+  type: QualityGateOutput
+position:
+  x: 0.0
+  y: 0.0

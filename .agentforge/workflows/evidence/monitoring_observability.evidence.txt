@@ -1,0 +1,3 @@
+node=monitoring_observability
+type=evidence_placeholder
+status=pending_research

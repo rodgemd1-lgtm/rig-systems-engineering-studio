@@ -1,0 +1,35 @@
+id: documentation_generation
+type: action
+label: Generate docs, API refs, runbooks from specs
+bms:
+  score: 0.8
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L3
+  diamond: D3
+  step: S5_PROOF_SEAL
+kpi:
+  name: documentation_generation_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: documentation_generation_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: documentation_generation must pass evidence-backed quality gate
+evidence:
+- proofs/documentation_generation_*.json
+sop_ref: sops/documentation_generation.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: documentation_generation_output
+  type: DocumentationGenerationOutput
+position:
+  x: 0.0
+  y: 0.0

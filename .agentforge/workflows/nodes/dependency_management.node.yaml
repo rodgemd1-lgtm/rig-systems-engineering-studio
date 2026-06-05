@@ -1,0 +1,35 @@
+id: dependency_management
+type: action
+label: Map dependency graphs, resolve version conflicts
+bms:
+  score: 0.8
+  mode: A1_PYTHON_ONLY
+lattice_cell:
+  altitude: L3
+  diamond: D2
+  step: S3_SOLUTION_SYNTHESIZE
+kpi:
+  name: dependency_management_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: dependency_management_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: dependency_management must pass evidence-backed quality gate
+evidence:
+- proofs/dependency_management_*.json
+sop_ref: sops/dependency_management.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: dependency_management_output
+  type: DependencyManagementOutput
+position:
+  x: 0.0
+  y: 0.0

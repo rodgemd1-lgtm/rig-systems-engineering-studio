@@ -1,0 +1,35 @@
+id: component_breakdown
+type: action
+label: Hierarchical breakdown into buildable units
+bms:
+  score: 0.8
+  mode: A1_PYTHON_ONLY
+lattice_cell:
+  altitude: L3
+  diamond: D2
+  step: S3_SOLUTION_SYNTHESIZE
+kpi:
+  name: component_breakdown_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: component_breakdown_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: component_breakdown must pass evidence-backed quality gate
+evidence:
+- proofs/component_breakdown_*.json
+sop_ref: sops/component_breakdown.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: component_breakdown_output
+  type: ComponentBreakdownOutput
+position:
+  x: 0.0
+  y: 0.0

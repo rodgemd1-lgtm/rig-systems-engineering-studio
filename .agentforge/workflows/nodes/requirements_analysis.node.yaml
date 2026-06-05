@@ -1,0 +1,35 @@
+id: requirements_analysis
+type: action
+label: Elicit, classify, and trace system requirements
+bms:
+  score: 0.8
+  mode: A3_AGENT_BOUNDED
+lattice_cell:
+  altitude: L2
+  diamond: D1
+  step: S2_RESEARCH_GATHER
+kpi:
+  name: requirements_analysis_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: requirements_analysis_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: requirements_analysis must pass evidence-backed quality gate
+evidence:
+- proofs/requirements_analysis_*.json
+sop_ref: sops/requirements_analysis.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: requirements_analysis_output
+  type: RequirementsAnalysisOutput
+position:
+  x: 0.0
+  y: 0.0

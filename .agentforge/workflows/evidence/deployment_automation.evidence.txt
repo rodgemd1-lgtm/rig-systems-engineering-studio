@@ -1,0 +1,3 @@
+node=deployment_automation
+type=evidence_placeholder
+status=pending_research

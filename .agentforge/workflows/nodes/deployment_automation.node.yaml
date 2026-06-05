@@ -1,0 +1,35 @@
+id: deployment_automation
+type: action
+label: Design CI/CD pipelines with environment provisioning
+bms:
+  score: 0.85
+  mode: A1_PYTHON_ONLY
+lattice_cell:
+  altitude: L4
+  diamond: D3
+  step: S5_PROOF_SEAL
+kpi:
+  name: deployment_automation_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: deployment_automation_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: deployment_automation must pass evidence-backed quality gate
+evidence:
+- proofs/deployment_automation_*.json
+sop_ref: sops/deployment_automation.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: deployment_automation_output
+  type: DeploymentAutomationOutput
+position:
+  x: 0.0
+  y: 0.0

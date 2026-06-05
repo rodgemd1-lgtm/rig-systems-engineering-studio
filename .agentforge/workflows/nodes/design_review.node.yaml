@@ -1,0 +1,35 @@
+id: design_review
+type: action
+label: Peer review with checklist enforcement and sign-off
+bms:
+  score: 0.8
+  mode: A2_HYBRID
+lattice_cell:
+  altitude: L4
+  diamond: D1
+  step: S4_QUALITY_GATE
+kpi:
+  name: design_review_quality
+  target: 0.8
+  unit: ratio
+rules:
+- doctrine/evidence-or-abstain
+gate:
+  name: design_review_gate
+  severity: hard_block
+  threshold: 0.75
+  expression: bms>=0.75
+  detail: design_review must pass evidence-backed quality gate
+evidence:
+- proofs/design_review_*.json
+sop_ref: sops/design_review.sop.md
+confidence: 0.85
+inputs:
+- name: context
+  type: Context
+outputs:
+- name: design_review_output
+  type: DesignReviewOutput
+position:
+  x: 0.0
+  y: 0.0
