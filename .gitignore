@@ -38,3 +38,9 @@ Thumbs.db
 # 24MB of cards; CI regenerates on every PR.
 lattice/cards/
 viz/lattice_index.json
+node_modules/
+.next/
+venv/
+*.log
+.turbo/
+.cache/
